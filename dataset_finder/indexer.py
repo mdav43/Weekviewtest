@@ -97,7 +97,12 @@ class DatasetIndex:
 
     @classmethod
     def load(cls, path: str) -> "DatasetIndex":
-        """Load a previously saved index from disk."""
+        """Load a previously saved index from disk.
+
+        Warning:
+            Only load index files from trusted sources. The file is
+            deserialized with ``pickle`` which can execute arbitrary code.
+        """
         with open(path, "rb") as fh:
             data = pickle.load(fh)  # noqa: S301
         obj = cls.__new__(cls)

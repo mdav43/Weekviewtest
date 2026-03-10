@@ -112,7 +112,12 @@ class DatasetFinder:
 
     @classmethod
     def load(cls, path: str) -> "DatasetFinder":
-        """Load a previously saved finder from disk."""
+        """Load a previously saved finder from disk.
+
+        Warning:
+            Only load files from trusted sources. The file is deserialized
+            with ``pickle`` which can execute arbitrary code.
+        """
         import pickle
 
         with open(path, "rb") as fh:

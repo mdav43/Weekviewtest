@@ -70,6 +70,21 @@ def test_dataset_metadata_from_dict():
     print("  ✓ test_dataset_metadata_from_dict")
 
 
+def test_dataset_metadata_validation_error():
+    """DatasetMetadata should reject invalid column dicts (missing required 'name')."""
+    from pydantic import ValidationError
+
+    try:
+        DatasetMetadata(
+            name="Bad",
+            columns=[{"description": "missing name field"}],  # 'name' is required
+        )
+        assert False, "Expected ValidationError"
+    except ValidationError:
+        pass
+    print("  ✓ test_dataset_metadata_validation_error")
+
+
 # ------------------------------------------------------------------
 # Index tests
 # ------------------------------------------------------------------
@@ -236,6 +251,7 @@ def run_all():
     test_column_metadata()
     test_dataset_metadata_to_text()
     test_dataset_metadata_from_dict()
+    test_dataset_metadata_validation_error()
 
     print("\n--- Index Tests ---")
     test_index_build_and_query()
